@@ -837,3 +837,5 @@ Route::group(['namespace' => 'Admin', 'as' => 'admin.'], function () {
         });
     });
 });
+
+        Route::get('taxi/get-driver-locations', 'Admin\TaxiController@get_driver_locations')->name('admin.taxi.get-driver-locations');
