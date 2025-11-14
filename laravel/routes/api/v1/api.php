@@ -524,3 +524,21 @@ Route::group(['namespace' => 'Api\V1', 'middleware'=>'localization'], function (
 });
 
 WebSocketsRouter::webSocket('/delivery-man/live-location', DMLocationSocketHandler::class);
+
+    Route::group(['prefix' => 'taxi', 'middleware' => 'auth:api'], function () {
+        // User routes
+        Route::post('call', 'UserTaxiController@create_taxi_call');
+        Route::get('call/{id}', 'UserTaxiController@get_taxi_call_status');
+        Route::post('call/cancel', 'UserTaxiController@cancel_taxi_call');
+
+        // Driver routes
+        Route::post('call/respond', 'DriverTaxiController@respond_to_taxi_call');
+        Route::post('trip/update', 'DriverTaxiController@update_trip_status');
+        Route::post('location/update', 'DriverTaxiController@update_location');
+
+        // Subscription routes
+        Route::get('subscription/plans', 'SubscriptionController@get_subscription_plans');
+        Route::post('subscription/subscribe', 'SubscriptionController@subscribe');
+        Route::get('subscription/my', 'SubscriptionController@get_my_subscription');
+        Route::post('subscription/cancel', 'SubscriptionController@cancel_subscription');
+    });
